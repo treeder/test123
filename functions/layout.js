@@ -1,14 +1,16 @@
 import { html, slot } from 'rend'
 
 export async function layout(d) {
-  let title = d.title ? d.title + ' - Flaregun' : 'Flaregun Starter Kit'
+  let title = d.title ? d.title + ' - Microblog' : 'Microblog'
   return html`<!DOCTYPE html>
     <html lang="en">
       <head>
         <meta charset="utf-8" />
         <title>${title}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/images/flaregun2.png" />
+        <link
+          rel="icon"
+          href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22><text y=%2226%22 font-size=%2226%22>💬</text></svg>" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,22 +50,38 @@ export async function layout(d) {
       <body>
         <script type="module">
           import 'passkeys/public/components/sign-in-button.js'
+          import 'material/icon/icon.js'
         </script>
-        <div class="flex g12 jcsb mb20 topnav">
-          <a href="/">
-            <div class="flex g8 jcc aic">
-              <img src="/images/flaregun2.png" style="height: 40px;" />
-              <div class="title-large">Flaregun Starter Kit</div>
-            </div>
-          </a>
-          <div class="flex g8 jcc aic">
-            <div>
-              <sign-in-button href="/signin">Sign In</sign-in-button>
+        <div style="max-width: 720px; margin: 0 auto; padding: 16px 20px;">
+          <div
+            class="flex g12 jcsb mb24 topnav aic"
+            style="border-bottom: 1px solid var(--md-sys-color-outline-variant, #eaeaea); padding-bottom: 16px;">
+            <a href="/" class="flex g8 aic" style="text-decoration: none; color: inherit;">
+              <span style="font-size: 28px; line-height: 1;">💬</span>
+              <div class="title-large" style="font-weight: 700; letter-spacing: -0.5px;">Microblog</div>
+            </a>
+            <div class="flex g12 aic">
+              ${
+                d.user
+                  ? html`
+                      <a
+                        href="/u/${d.user.username || d.user.id}"
+                        class="title-medium flex aic g6"
+                        style="color: var(--md-sys-color-primary, #6200ea); font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: rgba(98, 0, 234, 0.08);">
+                        <md-icon style="font-size: 20px;">person</md-icon>
+                        <span>@${d.user.username || d.user.name}</span>
+                      </a>
+                    `
+                  : ''
+              }
+              <div>
+                <sign-in-button href="/signin">Sign In</sign-in-button>
+              </div>
             </div>
           </div>
-        </div>
 
-        ${await slot('main', d)}
+          <main>${await slot('main', d)}</main>
+        </div>
       </body>
     </html> `
 }

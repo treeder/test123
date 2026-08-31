@@ -1,8 +1,8 @@
 import { html } from 'rend'
-import { getProducts, Product } from './data/products.js'
 
 export async function onRequestGet(c) {
   return await c.data.rend.html({
+    title: 'Home',
     main: render,
   })
 }
@@ -10,23 +10,54 @@ export async function onRequestGet(c) {
 function render(d) {
   return html`
     <script type="module">
-      import '/components/product-form.js'
-      import '/components/product-list.js'
-      import 'material/buttons/icon-button.js'
+      import '/components/post-composer.js'
+      import '/components/post-list.js'
+      import 'material/buttons/button.js'
       import 'material/icon/icon.js'
     </script>
 
-    <div class="flex col g20 p16">
-      <div class="display-medium tac mt40 pb40">Hello World!</div>
-      <div class="flexr w100 g20" style="align-items: start;">
-        <div class="flex col g16" style="flex: 1;">
-          <div class="headline-medium">Product Form</div>
-          <product-form></product-form>
+    <div class="flex col g24 w100">
+      ${
+        d.user
+          ? html`
+              <div class="flex col g12">
+                <div class="flex aic jcsb">
+                  <div class="title-large" style="font-weight: 700;">
+                    Welcome back, ${d.user.name || d.user.username}!
+                  </div>
+                  <a
+                    href="/u/${d.user.username || d.user.id}"
+                    class="flex aic g4"
+                    style="font-size: 14px; font-weight: 600; color: var(--md-sys-color-primary, #6200ea);">
+                    <span>My Blog</span>
+                    <md-icon style="font-size: 16px;">arrow_forward</md-icon>
+                  </a>
+                </div>
+                <post-composer placeholder="Share a quick thought... (⌘+Enter to post)"></post-composer>
+              </div>
+            `
+          : html`
+              <div
+                class="p20 flex col aic g12 tac"
+                style="background: linear-gradient(135deg, rgba(98,0,234,0.08), rgba(109,83,139,0.08)); border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant, #e0e0e0);">
+                <div class="headline-small" style="font-weight: 700;">Microblogging made instant & simple</div>
+                <div style="color: var(--md-sys-color-on-surface-variant); max-width: 480px;">
+                  Claim your personal blog page, post rapid updates with keyboard shortcuts, and discover what others
+                  are sharing.
+                </div>
+                <a href="/signin">
+                  <md-button>Get Started / Sign In</md-button>
+                </a>
+              </div>
+            `
+      }
+
+      <div class="flex col g16">
+        <div class="flex aic jcsb">
+          <div class="title-large" style="font-weight: 700;">Recent Posts</div>
+          <span style="color: var(--md-sys-color-on-surface-variant); font-size: 13px;">Global timeline</span>
         </div>
-        <div class="flex col g16" style="flex: 2;">
-          <div class="headline-medium">Products</div>
-          <product-list></product-list>
-        </div>
+        <post-list></post-list>
       </div>
     </div>
   `

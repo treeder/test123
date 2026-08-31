@@ -18,7 +18,21 @@ export async function wrap(c) {
     if (sess && sess.userId) {
       let user = await c.data.d1.get(User, sess.userId)
       if (!user) {
-        user = { id: sess.userId, email: sess.email }
+        let username = sess.email ? sess.email.split('@')[0].replace(/[^a-zA-Z0-9_-]/g, '') : sess.userId
+        user = {
+          id: sess.userId,
+          email: sess.email,
+          username: username || sess.userId,
+          name: username || sess.userId,
+        }
+        try {
+          await c.data.d1.insert(User, user)
+        } catch (e) {
+          user = (await c.data.d1.get(User, sess.userId)) || user
+        }
+      }
+      if (!user.username) {
+        user.username = user.email ? user.email.split('@')[0].replace(/[^a-zA-Z0-9_-]/g, '') : user.id
       }
       c.data.user = user
     }

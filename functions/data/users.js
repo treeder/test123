@@ -15,7 +15,15 @@ export class User {
     name: {
       type: String,
     },
+    username: {
+      type: String,
+      index: true,
+    },
     email: {
+      type: String,
+      index: true,
+    },
+    bio: {
       type: String,
     },
     age: {
