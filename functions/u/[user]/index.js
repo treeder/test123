@@ -55,8 +55,8 @@ function render(d) {
     <div class="flex col g24 w100">
       <!-- Profile Header -->
       <div
-        class="flex aic jcsb p20"
-        style="background: var(--md-sys-color-surface-container, #f4f4f9); border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant, #e0e0e0);">
+        class="flex aic jcsb"
+        style="background: var(--md-sys-color-surface-container, #f4f4f9); border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant, #e0e0e0); padding: 24px; box-sizing: border-box;">
         <div class="flex aic g16">
           <div
             style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--md-sys-color-primary, #6200ea), var(--md-sys-color-secondary, #6d538b)); color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0;">

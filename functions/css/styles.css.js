@@ -188,6 +188,15 @@ export function all(d) {
     .p16 {
       padding: 16px;
     }
+    .p20 {
+      padding: 20px;
+    }
+    .p24 {
+      padding: 24px;
+    }
+    .p32 {
+      padding: 32px;
+    }
 
     .pt12 {
       padding-top: 12px;

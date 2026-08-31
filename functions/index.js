@@ -38,16 +38,19 @@ function render(d) {
             `
           : html`
               <div
-                class="p20 flex col aic g12 tac"
-                style="background: linear-gradient(135deg, rgba(98,0,234,0.08), rgba(109,83,139,0.08)); border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant, #e0e0e0);">
+                class="flex col aic g16 tac"
+                style="background: linear-gradient(135deg, rgba(98,0,234,0.08), rgba(109,83,139,0.08)); border-radius: 16px; border: 1px solid var(--md-sys-color-outline-variant, #e0e0e0); padding: 32px 24px; box-sizing: border-box;">
                 <div class="headline-small" style="font-weight: 700;">Microblogging made instant & simple</div>
-                <div style="color: var(--md-sys-color-on-surface-variant); max-width: 480px;">
+                <div
+                  style="color: var(--md-sys-color-on-surface-variant); max-width: 480px; font-size: 15px; line-height: 1.5;">
                   Claim your personal blog page, post rapid updates with keyboard shortcuts, and discover what others
                   are sharing.
                 </div>
-                <a href="/signin">
-                  <md-button>Get Started / Sign In</md-button>
-                </a>
+                <div class="mt8">
+                  <a href="/signin" style="text-decoration: none;">
+                    <md-button>Get Started / Sign In</md-button>
+                  </a>
+                </div>
               </div>
             `
       }
