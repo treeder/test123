@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "flaregun",
+  "name": "test123",
   "compatibility_date": "2026-06-29",
   "main": "./src/worker.js",
   "assets": {
@@ -17,24 +17,24 @@
   "kv_namespaces": [
     {
       "binding": "KV",
-      "title": "flaregun"
+      "title": "test123"
     }
   ],
   "d1_databases": [
     {
       "binding": "D1",
-      "database_name": "flaregun"
+      "database_name": "test123"
     }
   ],
   "r2_buckets": [
     {
       "binding": "R2",
-      "bucket_name": "flaregun"
+      "bucket_name": "test123"
     }
   ],
   "env": {
     "staging": {
-      "name": "flaregun-staging",
+      "name": "test123-staging",
       "preview_urls": true,
       "vars": {
         "ENV": "staging"
@@ -42,24 +42,24 @@
       "kv_namespaces": [
         {
           "binding": "KV",
-          "title": "flaregun-staging"
+          "title": "test123-staging"
         }
       ],
       "d1_databases": [
         {
           "binding": "D1",
-          "database_name": "flaregun-staging"
+          "database_name": "test123-staging"
         }
       ],
       "r2_buckets": [
         {
           "binding": "R2",
-          "bucket_name": "flaregun-staging"
+          "bucket_name": "test123-staging"
         }
       ]
     },
     "prod": {
-      "name": "flaregun-prod",
+      "name": "test123-prod",
       "preview_urls": true,
       "vars": {
         "ENV": "prod"
@@ -67,19 +67,19 @@
       "kv_namespaces": [
         {
           "binding": "KV",
-          "title": "flaregun-prod"
+          "title": "test123-prod"
         }
       ],
       "d1_databases": [
         {
           "binding": "D1",
-          "database_name": "flaregun-prod"
+          "database_name": "test123-prod"
         }
       ],
       "r2_buckets": [
         {
           "binding": "R2",
-          "bucket_name": "flaregun-prod"
+          "bucket_name": "test123-prod"
         }
       ]
     }
